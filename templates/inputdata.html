@@ -1,0 +1,56 @@
+{% extends "template.html" %} 
+{% block title %} Input Data {% endblock %}
+{% block konten %}
+<section class="container">
+  <h4 class="my-3">Input Data Barang</h4>
+
+  <form action="/inputform" enctype="multipart/form-data" method="POST">
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">Nama Barang</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="text" name="namabarang" required />
+      </div>
+    </div>
+
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">Deskripsi</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="text" name="deskripsi" required />
+      </div>
+    </div>
+
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">Upload Foto</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="file" name="fotobarang" required />
+      </div>
+    </div>
+
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">Harga</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="number" name="harga" required />
+      </div>
+    </div>
+
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">diskon</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="number" name="diskon" required />
+      </div>
+    </div>
+
+    <div class="row my-3">
+      <label class="col-sm-2 col-form-label">Quantity</label>
+      <div class="col-sm-10">
+        <input class="form-control" type="number" name="quantity" required />
+      </div>
+    </div>
+
+    <div class="my-4">
+      <input class="btn btn-success" type="submit" />
+      <a href="/tampildata" class="btn btn-primary">Lihat Data</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

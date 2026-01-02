@@ -1,0 +1,45 @@
+{% extends "template.html" %}
+{% block title %} Tampilkan Data {% endblock %}
+{% block konten %}
+<div class="container">
+  <table class="table table-striped">
+    <tr>
+      <th>ID</th>
+      <th>Nama Barang</th>
+      <th>Deskripsi</th>
+      <th>Foto Barang</th>
+      <th>Harga</th>
+      <th>Diskon</th>
+      <th>Stock</th>
+      <th>Aksi</th>
+    </tr>
+    <tr>
+     
+      {% for i in data %}
+      <td>{{ loop.index }}</td>
+      <td>{{ i.namabarang }}</td>
+      <td>{{ i.deskripsi }}</td>
+      <td>
+          <img src="{{ url_for('static', filename='images/' ~ i.fotobarang) }}" width="120">
+      </td>
+      <td>{{ i.harga }}</td>
+      <td>{{ i.diskon }}</td>
+      <td>{{ i.quantity }}</td>
+      <td>
+        <a
+          href="{{ url_for ('hapusdata', id=i.idbarang)}}"
+          class="btn btn-danger m-1"
+          >HAPUS</a
+        ><a
+          href="{{ url_for('editdata', id=i.idbarang) }}"
+          class="m-1 btn btn-primary"
+          >EDIT</a
+        >
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a class="my-2 btn btn-success" href="/inputdata">Tambah Data</a>
+</div>
+{% endblock %}

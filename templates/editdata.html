@@ -1,0 +1,43 @@
+{% extends "template.html" %}
+{% block title %} Edit Data {% endblock %}
+{% block konten %}
+
+<section class="container">
+  <form action="/updatedata" method="POST">
+    <input type="hidden" name="id" value="{{ data.id }}">
+    <div class="row">
+      <label>Nama Barang</label>
+      <input class="form-control" value="{{ data.namabarang }}" type="text" name="namabarang" />
+    </div>
+
+    <div class="row">
+      <label class="col-sm-6">Deskripsi</label>
+      <input class="form-control col-sm-6" value="{{ data.deskripsi }}" type="text" name="deskripsi" />
+    </div>
+
+    <div class="row">
+      <label class="col-sm-6">Upload Foto</label>
+      <input class="form-control col-sm-6" value="{{ data.fotobarang }}" type="file" name="fotobarang" />
+    </div>
+
+    <div class="row">
+      <label class="col-sm-6">Harga</label>
+      <input class="form-control col-sm-6" value="{{ data.harga }}" type="number" name="harga" />
+    </div>
+
+    <div class="row">
+      <label class="col-sm-6">diskon</label>
+      <input class="form-control col-sm-6" value="{{ data.diskon }}" type="number" name="diskon" />
+    </div>
+
+    <div class="row">
+      <label class="col-sm-6">Quantity</label>
+      <input class="form-control col-sm-6" value="{{ data.quantity }}" type="number" name="quantity" />
+    </div>
+
+    <input type="submit" class="btn btn-success" />
+    <a href="/tampildata" class="btn btn-primary">Lihat Data</a>
+  </form>
+</section>
+
+{% endblock %}
